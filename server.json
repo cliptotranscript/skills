@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cliptotranscript/cliptotranscript",
+  "title": "ClipToTranscript",
+  "description": "Transcribe videos and make AI summaries and quizzes. OAuth and a paid subscription required.",
+  "version": "1.0.0",
+  "websiteUrl": "https://cliptotranscript.com",
+  "repository": {
+    "url": "https://github.com/cliptotranscript/skills",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cliptotranscript.com/mcp"
+    }
+  ]
+}

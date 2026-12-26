@@ -22,3 +22,22 @@ npx skills add cliptotranscript/skills --skill video-repurposing
 Run `node --test` for offline mock MCP traces and `npx skills add . --list` to inspect the six workflows.
 The JSON examples describe calls in order. Only `args` are tool inputs. `$` names are placeholders,
 including `$poll_after_seconds` for the delay before repeating a pending poll. `show` uses fields from that step’s response.
+
+## Publish to the MCP Registry (maintainers)
+
+Check the [registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=cliptotranscript) first.
+Only bump `server.json` for changed metadata. Use the official `mcp-publisher` CLI and an
+[organization owner's token](https://modelcontextprotocol.io/registry/authentication) for `cliptotranscript`
+with Members read access. Run in Bash from the repository root, then verify the version in the registry.
+
+```bash
+(
+  set -e
+  mcp-publisher validate
+  read -rsp 'GitHub token: ' pat
+  echo
+  mcp-publisher login github --token "$pat"
+  unset pat
+  mcp-publisher publish --skip-existing
+)
+```
