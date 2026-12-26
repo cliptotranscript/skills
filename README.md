@@ -25,19 +25,10 @@ including `$poll_after_seconds` for the delay before repeating a pending poll. `
 
 ## Publish to the MCP Registry (maintainers)
 
-Check the [registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=cliptotranscript) first.
-Only bump `server.json` for changed metadata. Use the official `mcp-publisher` CLI and an
-[organization owner's token](https://modelcontextprotocol.io/registry/authentication) for `cliptotranscript`
-with Members read access. Run in Bash from the repository root, then verify the version in the registry.
+Check the [1.0.0 listing](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.cliptotranscript%2Fcliptotranscript/versions/1.0.0) first. If it exists, stop.
 
-```bash
-(
-  set -e
-  mcp-publisher validate
-  read -rsp 'GitHub token: ' pat
-  echo
-  mcp-publisher login github --token "$pat"
-  unset pat
-  mcp-publisher publish --skip-existing
-)
-```
+Pushing `mcp-cliptotranscript-v1.0.0` on the approved commit starts the
+[publication workflow](https://github.com/cliptotranscript/skills/actions/workflows/publish-mcp.yml).
+To retry, select **Run workflow** on `master`. GitHub Actions authenticates via OIDC and checks
+the exact root `server.json` for 1.0.0. Verify the listing after the run succeeds.
+Future versions require a new manifest checksum, version and release tag in the workflow.
