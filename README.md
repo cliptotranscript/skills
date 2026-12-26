@@ -21,4 +21,4 @@ npx skills add cliptotranscript/skills --skill video-repurposing
 
 Run `node --test` for offline mock MCP traces and `npx skills add . --list` to inspect the six workflows.
 The JSON examples describe calls in order. Only `args` are tool inputs. `$` names are placeholders,
-including `$delay` for the latest polling interval and `$content` for the retrieved output.
+including `$poll_after_seconds` for the delay before repeating a pending poll. `show` uses fields from that step’s response.
